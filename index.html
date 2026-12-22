@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NutriTrack — Diet & Calorie Planner</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand-mark">✦</div><p class="eyebrow">YOUR DAILY WELLNESS COMPANION</p>
+    <h1>Eat well.<br><span>Feel better.</span></h1>
+    <p class="muted">A simple space to understand your nutrition and build healthier habits.</p>
+    <div class="tabs"><button class="tab active" id="loginTab">Log in</button><button class="tab" id="registerTab">Create account</button></div>
+    <form id="authForm">
+      <div id="nameField" class="field hidden"><label>Your name</label><input id="authName" placeholder="e.g. Alex" autocomplete="name"></div>
+      <div class="field"><label>Email address</label><input id="authEmail" type="email" required placeholder="you@example.com" autocomplete="email"></div>
+      <div class="field"><label>Password</label><input id="authPassword" type="password" required minlength="8" placeholder="At least 8 characters" autocomplete="current-password"></div>
+      <button class="primary full" id="authSubmit">Welcome back</button><p id="authError" class="error"></p>
+    </form>
+    <p class="tiny muted">Demo project • Your data is stored locally on this computer.</p>
+  </div>
+</div>
+<div id="appView" class="app hidden">
+  <aside class="sidebar"><div class="logo"><span>✦</span> nutr<span class="logo-light">itrack</span></div>
+    <div class="side-label">WORKSPACE</div><button class="nav active" data-page="dashboard">▦ <span>Overview</span></button>
+    <button class="nav" data-page="diary">☷ <span>Food diary</span></button><button class="nav" data-page="progress">↗ <span>Progress</span></button>
+    <div class="side-bottom"><div class="avatar" id="avatar">U</div><div class="user-meta"><b id="sideName">User</b><small>Personal plan</small></div><button id="logoutBtn" title="Log out" class="logout">↪</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" id="todayLabel">TODAY</p><h2 id="greeting">Good day</h2></div><div class="top-actions"><span class="status-dot"></span><span>Personal dashboard</span></div></header>
+    <section id="profileNotice" class="notice hidden"><div><b>Let's personalize your plan</b><p>Add your body details and goal to calculate daily targets.</p></div><button class="primary" id="setupBtn">Set up profile</button></section>
+    <section id="dashboardPage" class="page">
+      <div class="section-heading"><div><p class="eyebrow">YOUR DAILY SNAPSHOT</p><h3>Today's overview</h3></div><button class="outline" id="editProfileBtn">Edit profile</button></div>
+      <div class="stats-grid">
+        <article class="stat-card dark"><div class="stat-top"><span>Calories remaining</span><span>◉</span></div><div class="stat-number"><b id="remaining">—</b><small>kcal</small></div><div class="progress-track"><i id="calProgress"></i></div><small id="calCaption">Set up your profile to see your target</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Consumed</span><span class="stat-icon">◒</span></div><div class="stat-number"><b id="consumed">0</b><small>kcal</small></div><small class="muted">Food logged today</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Daily target</span><span class="stat-icon">◎</span></div><div class="stat-number"><b id="target">—</b><small>kcal</small></div><small class="muted">Estimated energy goal</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">NUTRIENT BALANCE</p><h3>Macros today</h3></div><span class="pill">Daily totals</span></div>
+          <div class="macro" data-key="protein"><div class="macro-head"><span><i class="dot purple"></i> Protein</span><b id="proteinVal">0 / — g</b></div><div class="progress-track light"><i id="proteinBar"></i></div></div>
+          <div class="macro" data-key="carbs"><div class="macro-head"><span><i class="dot orange"></i> Carbs</span><b id="carbsVal">0 / — g</b></div><div class="progress-track light"><i id="carbsBar"></i></div></div>
+          <div class="macro" data-key="fat"><div class="macro-head"><span><i class="dot green"></i> Fat</span><b id="fatVal">0 / — g</b></div><div class="progress-track light"><i id="fatBar"></i></div></div>
+          <p class="tiny muted">Macro targets are estimates based on your calorie goal.</p>
+        </article>
+        <article class="panel quick-panel"><p class="eyebrow">QUICK ACTION</p><h3>Log a meal</h3><p class="muted">Add a food to your diary and keep your day on track.</p><button class="primary full" id="quickAdd">＋ Add food</button><div class="tip"><span>✧</span><p><b>Small steps count</b><br>Consistency matters more than perfection.</p></div></article>
+      </div>
+      <article class="panel recent"><div class="panel-head"><div><p class="eyebrow">YOUR FOOD JOURNAL</p><h3>Today's meals</h3></div><button class="text-btn" data-goto="diary">View diary →</button></div><div id="recentList" class="empty">No meals logged yet. Add your first meal to get started.</div></article>
+    </section>
+    <section id="diaryPage" class="page hidden">
+      <div class="section-heading"><div><p class="eyebrow">DAILY NUTRITION</p><h3>Food diary</h3><p class="muted">Search foods, choose a portion, and log what you eat.</p></div><input type="date" id="logDate" class="date-input"></div>
+      <div class="diary-layout"><article class="panel"><div class="panel-head"><div><p class="eyebrow">FOOD DATABASE</p><h3>Add food</h3></div></div>
+        <div class="searchbox"><span>⌕</span><input id="foodSearch" placeholder="Search oats, banana, rice..."></div><div id="foodResults" class="food-results"></div>
+        <div class="add-form hidden" id="addForm"><h4 id="selectedFood">Selected food</h4><div class="form-row"><div class="field"><label>Portion (grams)</label><input id="portion" type="number" min="1" value="100"></div><div class="field"><label>Meal</label><select id="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></div></div><div id="portionPreview" class="preview"></div><button class="primary full" id="addLog">Add to diary</button></div>
+        <details class="custom-food"><summary>＋ Add a custom food</summary><div class="form-row"><div class="field"><label>Food name</label><input id="customName" placeholder="Food name"></div><div class="field"><label>Calories / 100g</label><input id="customKcal" type="number" min="0"></div></div><div class="form-row"><div class="field"><label>Protein (g)</label><input id="customProtein" type="number" min="0" value="0"></div><div class="field"><label>Carbs (g)</label><input id="customCarbs" type="number" min="0" value="0"></div><div class="field"><label>Fat (g)</label><input id="customFat" type="number" min="0" value="0"></div></div><button class="outline" id="saveCustom">Save custom food</button></details>
+      </article><article class="panel"><div class="panel-head"><div><p class="eyebrow">DAILY RECORD</p><h3>Logged meals</h3></div><span class="pill" id="diaryTotal">0 kcal</span></div><div id="mealGroups"></div></article></div>
+    </section>
+    <section id="progressPage" class="page hidden">
+      <div class="section-heading"><div><p class="eyebrow">YOUR CONSISTENCY</p><h3>Progress & insights</h3><p class="muted">A weekly view of your logged calorie intake.</p></div></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">LAST 7 DAYS</p><h3>Calorie history</h3></div><span class="pill">kcal / day</span></div><div id="weekChart" class="chart"></div><p class="tiny muted">Only days with logged meals appear. Historical body-weight tracking can be added in a future version.</p></article>
+      <article class="panel profile-summary"><p class="eyebrow">YOUR PLAN</p><h3>Profile & daily targets</h3><div id="profileSummary" class="summary-grid"></div></article>
+    </section>
+  </main>
+</div>
+<div id="profileModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><p class="eyebrow">PERSONALIZE YOUR PLAN</p><h2>Your profile</h2><p class="muted">These details help estimate your daily energy needs.</p>
+<form id="profileForm"><div class="form-row"><div class="field"><label>Age (years)</label><input id="age" type="number" min="15" max="100" required></div><div class="field"><label>Sex used for equation</label><select id="sex"><option value="female">Female</option><option value="male">Male</option></select></div></div>
+<div class="form-row"><div class="field"><label>Height (cm)</label><input id="height" type="number" min="100" max="230" required></div><div class="field"><label>Weight (kg)</label><input id="weight" type="number" min="25" max="300" step=".1" required></div></div>
+<div class="field"><label>Activity level</label><select id="activity"><option value="sedentary">Sedentary — little exercise</option><option value="light">Light — 1–3 days/week</option><option value="moderate" selected>Moderate — 3–5 days/week</option><option value="active">Active — 6–7 days/week</option><option value="very">Very active — physical job / intense training</option></select></div>
+<div class="field"><label>Primary goal</label><select id="goal"><option value="lose">Lose weight gradually</option><option value="maintain" selected>Maintain weight</option><option value="gain">Gain weight gradually</option></select></div>
+<div class="notice small">Estimates are for general wellness education, not medical advice. Consult a qualified professional for individual medical or dietary needs.</div><button class="primary full">Save my plan</button><p id="profileError" class="error"></p></form></div></div>
+<div id="toast" class="toast"></div><script src="/app.js"></script></body></html>
